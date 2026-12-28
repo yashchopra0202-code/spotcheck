@@ -42,7 +42,7 @@ A representative failure this prevents:
 
 - [ ] **List changed files before every push.**
   ```bash
-  git diff main..HEAD --stat
+  git fetch origin && git diff origin/main...HEAD --stat
   ```
   Only your feature's files should appear.
 

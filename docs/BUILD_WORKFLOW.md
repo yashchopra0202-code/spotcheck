@@ -54,7 +54,7 @@ the same files or one assumes the other's output), don't parallelize them; seque
 ## 3. Branch & push discipline (every time)
 
 - **Branch from `origin/main`, named explicitly:** `git checkout -b feat/<ticket> origin/main`. Never a bare `checkout -b` with no base.
-- **Before every push, list changed files:** `git diff main..HEAD --stat`. Only this feature's files should appear — unfamiliar files = stop and investigate.
+- **Before every push, list changed files:** `git fetch origin && git diff origin/main...HEAD --stat`. Only this feature's files should appear — unfamiliar files = stop and investigate.
 - **Never push to `main` directly.** Merge via PR after cold review.
 - **Undo by moving forward:** a shared mistake gets a fresh reverting commit, never a history rewrite once others have pulled it.
 - **Fresh worktree:** install dependencies first; never trust a "green" test result from a project that never actually ran.
